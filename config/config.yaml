@@ -1,0 +1,43 @@
+app:
+  name: vendor-api
+  version: 1.1.2
+  env: QC
+  port: 8080
+  request_timeout: 30s
+  shutdown_timeout: 10s
+
+database:
+  host: 10.100.0.30
+  port: 5432
+  user: postgres
+  dbname: vendordb
+  sslmode: disbale
+  max_open_conns: 25
+  max_idle_conns: 5
+  conn_max_lifetime: 5m
+  conn_max_idle_time: 10m
+
+redis:
+  host: 10.200.0.10
+  port: 6379
+  password: "appx-dev"
+  db: 0
+  pool_size: 10
+  min_idle_conns: 3
+  max_retries: 3
+  dial_timeout: 5s
+  read_timeout: 3s
+  write_timeout: 3s
+  pool_timeout: 4s
+
+bloom-filter:
+  enabled: true
+  requests_per_second: 100
+  burst_size: 20
+  cleanup_interval: 1m
+
+scheduler:
+  health_check_interval: 30s
+  db_maintenance_interval: 1h
+  cache_cleanup_interval: 10m
+  bloom_filter_refresh_interval: 1h
